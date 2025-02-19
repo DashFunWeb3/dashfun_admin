@@ -115,12 +115,15 @@ const GameEditor = ({ game, onUpdated }) => {
 
         const formData = new FormData();
         formData.append("game_id", game.id);
+        console.log(values);
 
+        let hasFile = false;
 
         for (const key in values) {
             const file = values[key];
             if (file != null) {
                 formData.append(key, file.file)
+                hasFile = true;
             }
         }
 
@@ -129,8 +132,8 @@ const GameEditor = ({ game, onUpdated }) => {
         //         formData.append(key, fileList[key]);
         //     }
         // }
-        console.log("formData", formData);
-        if (formData.length > 0) {
+        console.log("formData", formData, hasFile);
+        if (hasFile) {
             try {
                 const res = await requestWithAuthHeader.post(API.updateImage, formData);
                 const { code, data, msg } = res.data;
@@ -485,7 +488,7 @@ const CoinEditor = ({ gameId, onUpdated }) => {
     useEffect(() => {
         form.resetFields();
     }, [coin])
-    
+
     return <div>
         <Divider>{modified ? "*" : ""}Coin{modified ? "(Changed)*" : ""}</Divider>
         <Form
