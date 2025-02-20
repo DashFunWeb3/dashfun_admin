@@ -4,7 +4,7 @@ import API, { requestWithAuthHeader } from "../../modules/api";
 import { useState } from "react";
 import JSEvent from "../../utils/JSEvent";
 
-export default function CreateGame() {
+export default function CreateGame({ onGameCreated }) {
   const [form] = Form.useForm();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -34,7 +34,10 @@ export default function CreateGame() {
       if (code == 0) {
         console.log("success");
         setFeedback({ type: "success", msg: "Game created successfully" });
-        JSEvent.emit("GameTable_Update");
+        //JSEvent.emit("GameTable_Update");
+        if (onGameCreated != null) {
+          onGameCreated(data);
+        }
         form.resetFields();
       } else {
         console.log("error", msg);

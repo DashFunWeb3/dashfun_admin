@@ -102,7 +102,10 @@ const GamePage = () => {
     }
 
     return <div className="flex flex-col gap-2 h-full min-w-[800px]">
-        <div><CreateGame /></div>
+        <div><CreateGame onGameCreated={game => {
+            console.log("game created", game);
+            setGameData([game, ...gameData]);
+        }} /></div>
         <GameFilter onFilterUpdated={filter => {
             console.log("filter", filter);
             setFilter(filter);
