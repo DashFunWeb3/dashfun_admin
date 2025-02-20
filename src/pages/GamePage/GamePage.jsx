@@ -9,6 +9,7 @@ import GameEditor from "./GameEditor";
 import { Pagination } from 'antd';
 import TaskPage from "../TaskPage";
 import "./GamePage.css";
+import Constants from "../../modules/constants";
 
 const pageSize = 10;
 
@@ -66,6 +67,40 @@ const GamePage = () => {
         }} />)
     }
 
+    const tabItems = [];
+
+    if (gameData != null && gameData.length > 0) {
+        if (selected != -1) {
+            tabItems.push({
+                key: "GameInfo",
+                label: "Game Info",
+                children: <GameEditor game={gameData[selected]} onUpdated={(data) => {
+                    gameData[selected] = data
+                    setGameData([...gameData])
+                }} />,
+                className: "h-full"
+            })
+        }
+        tabItems.push({
+            key: "TaskInfo",
+            label: "Tasks",
+            children: <TaskPage game={selected == -1 ? Constants.DashFunGameCenter : gameData[selected]} onUpdated={() => {
+
+            }} />,
+            className: "h-full"
+        });
+    } else {
+        if (selected == -1) {
+            tabItems.push({
+                key: "TaskInfo",
+                label: "Tasks",
+                children: <TaskPage game={Constants.DashFunGameCenter} onUpdated={(data) => {
+                }} />,
+                className: "h-full"
+            })
+        }
+    }
+
     return <div className="flex flex-col gap-2 h-full min-w-[800px]">
         <div><CreateGame /></div>
         <GameFilter onFilterUpdated={filter => {
@@ -75,41 +110,29 @@ const GamePage = () => {
 
         {(gameData != null && gameData.length > 0) &&
             <Layout className="h-full flex flex-row">
-                <div id="game list" className="h-full overflow-y-auto">
-                    <div className="flex gap-2 flex-col py-2 pl-2">
-                        {gameCells}
-                        <Pagination
-                            className="pr-2"
-                            size="small" align="end"
-                            showQuickJumper
-                            defaultCurrent={currentPage} total={totalItems}
-                            onChange={onPageChanged}
-                        />
+                <div className=" h-full flex flex-col">
+                    <div className="pl-2 pt-2">
+                        <GameCell selected={-1 == selected} key={"dashfun"} game={Constants.DashFunGameCenter} onClick={g => {
+                            setSelected(-1);
+                        }} />
+                    </div>
+                    <div id="game list" className="h-full overflow-y-auto">
+                        <div className="flex gap-2 flex-col py-2 pl-2">
+                            {gameCells}
+                            <Pagination
+                                className="pr-2"
+                                size="small" align="end"
+                                showQuickJumper
+                                defaultCurrent={currentPage} total={totalItems}
+                                onChange={onPageChanged}
+                            />
+                        </div>
                     </div>
                 </div>
                 <div id="game detail" className="bg-white flex-1 m-2 ml-0 rounded-r-xl">
                     <Tabs defaultActiveKey="1" type="card" className="custom-tabs"
                         tabBarExtraContent={{ "left": <div className="p-2"></div> }}
-                        items={
-                            [
-                                {
-                                    key: "GameInfo",
-                                    label: "Game Info",
-                                    children: <GameEditor game={gameData[selected]} onUpdated={(data) => {
-                                        gameData[selected] = data
-                                        setGameData([...gameData])
-                                    }} />,
-                                    className: "h-full"
-                                }, {
-                                    key: "TaskInfo",
-                                    label: "Tasks",
-                                    children: <TaskPage game={gameData[selected]} onUpdated={() => {
-
-                                    }} />,
-                                    className: "h-full"
-                                },
-                            ]
-                        }>
+                        items={tabItems}>
                     </Tabs>
 
 

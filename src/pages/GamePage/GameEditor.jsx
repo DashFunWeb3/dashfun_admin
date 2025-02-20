@@ -44,6 +44,7 @@ const GameEditor = ({ game, onUpdated }) => {
     };
 
     const loadApiSecret = async () => {
+        if (game.id == "") return;
         try {
             const res = await requestWithAuthHeader.post(API.gameApiSecret(game.id));
             const { code, data, msg } = res.data;
@@ -221,6 +222,7 @@ const GameEditor = ({ game, onUpdated }) => {
                                     message: "Please input game name"
                                 }
                             ]}
+                            extra="Important: Changing the game name will reset all image uploads. Previous images must be re-uploaded."
                         >
                             <Input />
                         </Form.Item>

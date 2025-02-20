@@ -54,6 +54,16 @@ const Constants = {
     DashFunXP: 2, //奖励dashfun xp
     GamePoint: 3, //奖励游戏对应的积分
   },
+
+  DashFunGameCenter: {
+    id: "-1",
+    name: "DashFun",
+    desc: "Game Center",
+    iconUrl: "https://res.dashfun.games/icons/dashfun-icon-256.png",
+    logoUrl: "https://res.dashfun.games/icons/dashfun-logo-transparent.png",
+    status: 2,
+
+  }
 };
 
 export default Constants;

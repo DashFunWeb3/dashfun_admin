@@ -15,8 +15,14 @@ if (window.location.hostname.startsWith("admin-test.dashfun.games")) {
 
 console.log("ServerUrl", serverUrl);
 
-export const getImageUrl = (id, url) =>
-  `https://res.dashfun.games/images/${id}/${url}`;
+export const getImageUrl = (id, url) => {
+  if (!url)
+    return "";
+  if (url.startsWith("http")) {
+    return url;
+  }
+  return `https://res.dashfun.games/images/${id}/${url}`;
+}
 
 export const requestWithAuthHeader = axios.create();
 // requestWithAuthHeader.defaults.headers.common["Authorization"] =

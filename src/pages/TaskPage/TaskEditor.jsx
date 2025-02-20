@@ -222,6 +222,8 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
         rewards[r.reward_type] = r.amount;
     });
 
+    console.log("task", task, gameId, gameId != "-1");
+
     return <div>
         <Form
             validateMessages={{
@@ -353,9 +355,11 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
             <Form.Item label="DashFun XP" name="dashfun_xp" rules={[{ required: true }]}>
                 <Input type={"number"} />
             </Form.Item>
-            <Form.Item label="Game Point" name="game_point" rules={[{ required: true }]}>
-                <Input type={"number"} />
-            </Form.Item>
+            {(
+                (gameId != "-1") && <Form.Item label="Game Point" name="game_point" rules={[{ required: true }]}>
+                    <Input type={"number"} />
+                </Form.Item>
+            )}
 
             <FeedackHolder />
 

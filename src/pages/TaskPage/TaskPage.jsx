@@ -71,7 +71,7 @@ const TaskPage = ({ game, onUpdated }) => {
             <div id="task detail" className="flex-1">
                 {taskList.length === 0 ?
                     <div className="flex justify-center items-center h-full">No Task</div> :
-                    <TaskEditor task={taskList[selected]} onUpdated={onTaskUpdated} />}
+                    <TaskEditor gameId={game.id} task={taskList[selected]} onUpdated={onTaskUpdated} />}
             </div>
         </div>
 
