@@ -182,7 +182,7 @@ const GameEditor = ({ game, onUpdated }) => {
 
         return <div className="h-full w-full overflow-y-auto">
             <div className="w-full p-2 flex  gap-2 max-2xl:flex-col 2xl:flex-row">
-                <div className="flex-1">
+                <div className="flex-1 bg-gray-100 p-2 rounded-lg">
                     <Divider>{modified ? "*" : ""}Information{modified ? "(Changed)*" : ""}</Divider>
                     <Form
                         onFieldsChange={(changedFields, allFields) => {
@@ -333,7 +333,7 @@ const GameEditor = ({ game, onUpdated }) => {
                     </Form>
                 </div>
 
-                <div className="flex-1">
+                <div className="flex-1 bg-gray-100 p-2 rounded-lg">
                     <Divider>{uploaded ? "*" : ""}Images{uploaded ? "(Changed)*" : ""}</Divider>
                     <Form
                         disabled={uploading}
@@ -397,7 +397,7 @@ const GameEditor = ({ game, onUpdated }) => {
                         </Form.Item>
                     </Form>
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 bg-gray-100 p-2 rounded-lg">
                     <CoinEditor gameId={game?.id} />
                 </div>
                 {previewImage && (

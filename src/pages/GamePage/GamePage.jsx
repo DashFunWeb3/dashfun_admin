@@ -2,7 +2,7 @@ import { Fragment, useEffect, useState } from "react"
 import CreateGame from "../../components/Menu_Game/CreateGame"
 import GameFilter from "../../components/Menu_Game/GameFilter"
 import API, { requestWithAuthHeader } from "../../modules/api";
-import { Layout, Tabs } from "antd";
+import { Divider, Layout, Tabs } from "antd";
 import Sider from "antd/es/layout/Sider";
 import GameCell from "./GameCell";
 import GameEditor from "./GameEditor";
@@ -116,6 +116,7 @@ const GamePage = () => {
                             setSelected(-1);
                         }} />
                     </div>
+                    <Divider className="px-2">Game List</Divider>
                     <div id="game list" className="h-full overflow-y-auto">
                         <div className="flex gap-2 flex-col py-2 pl-2">
                             {gameCells}
