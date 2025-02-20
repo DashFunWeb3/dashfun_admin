@@ -258,6 +258,7 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
             }}
             onFinish={onFinish}
             onReset={onReset}
+            className="p-2 bg-gray-100 rounded-lg"
         >
 
             <Divider >Information</Divider>
