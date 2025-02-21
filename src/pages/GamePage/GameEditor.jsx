@@ -239,6 +239,18 @@ const GameEditor = ({ game, onUpdated }) => {
                             <TextArea />
                         </Form.Item>
                         <Form.Item
+                            label="Genre"
+                            name="genre"
+                            rules={[{ required: true, message: "Please select the genre" }]}
+                        >
+                            <Select mode="multiple" maxCount={3}>
+                                <Select.Option value={1}>Action</Select.Option>
+                                <Select.Option value={2}>Adventure</Select.Option>
+                                <Select.Option value={3}>RPG</Select.Option>
+                                <Select.Option value={4}>Strategy</Select.Option>
+                            </Select>
+                        </Form.Item>
+                        <Form.Item
                             label="Status"
                             name="status"
                         >
