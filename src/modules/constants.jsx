@@ -46,11 +46,13 @@ const Constants = {
     FollowX: 5,
     SpendTGStars: 6,
     BindWallet: 7,
-    InviteFriends: 8,
+    PlaySpecificGame: 8,
+    InviteFriends: 9,
+    EnterDashFun: 10,
   },
 
   TaskRewardTypes: {
-    DashFunCoin: 1, //奖励dash coin，这个暂时没用
+    DashFunCoin: 1, //奖励dash coin
     DashFunXP: 2, //奖励dashfun xp
     GamePoint: 3, //奖励游戏对应的积分
   },

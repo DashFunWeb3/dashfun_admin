@@ -53,12 +53,6 @@ const conditionSetting = {
     [TaskConditions.LevelUp]: {
         tip: "Reach target level in this game",
         count: {
-            show: false, value: 1,
-        },
-        link: {
-            show: false, value: "",
-        },
-        condition: {
             show: true, value: 1, label: "Target Level",
             validator: (rule, value) => {
                 const v = Number(value);
@@ -67,6 +61,12 @@ const conditionSetting = {
                 }
                 return Promise.resolve();
             },
+        },
+        link: {
+            show: false, value: "",
+        },
+        condition: {
+            show: false, value: 1,
         },
     },
     [TaskConditions.JoinTGChannel]: {
@@ -133,7 +133,26 @@ const conditionSetting = {
             show: false, value: "",
         },
         condition: {
+            show: true, value: "", label: "Block Chain"
+        },
+    },
+    [TaskConditions.PlaySpecificGame]: {
+        tip: "",
+        count: {
+            show: true, value: 1, label: "Play Times",
+            validator: (rule, value) => {
+                const v = Number(value);
+                if (!Number.isInteger(v) || v < 1) {
+                    return Promise.reject("'Play Times' must be an integer greater than 1");
+                }
+                return Promise.resolve();
+            },
+        },
+        link: {
             show: false, value: "",
+        },
+        condition: {
+            show: true, value: "", label: "Play Game Id",
         },
     },
     [TaskConditions.InviteFriends]: {
@@ -147,6 +166,18 @@ const conditionSetting = {
                 }
                 return Promise.resolve();
             },
+        },
+        link: {
+            show: false, value: "",
+        },
+        condition: {
+            show: false, value: "",
+        },
+    },
+    [TaskConditions.EnterDashFun]: {
+        tip: "",
+        count: {
+            show: false, value: 1,
         },
         link: {
             show: false, value: "",
@@ -181,12 +212,16 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
             require: {
                 type: values.conditionType,
                 condition: values.conditionStr,
-                count: Number(values.conditionCount),
+                count: Number((values.conditionCount == null || values.conditionCount == "") ? 1 : values.conditionCount),
                 link: values.conditionLink,
             },
             reward: []
         }
+        console.log("saving", t)
 
+        if (values.dashfun_coin > 0) {
+            t.reward.push({ reward_type: TaskRewardTypes.DashFunCoin, amount: Number(values.dashfun_coin) });
+        }
         if (values.dashfun_xp > 0) {
             t.reward.push({ reward_type: TaskRewardTypes.DashFunXP, amount: Number(values.dashfun_xp) });
         }
@@ -253,6 +288,7 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
                 conditionStr: task?.require.condition,
                 conditionCount: task?.require.count,
                 conditionLink: task?.require.link,
+                dashfun_coin: rewards[TaskRewardTypes.DashFunCoin] ?? 0,
                 dashfun_xp: rewards[TaskRewardTypes.DashFunXP] ?? 0,
                 game_point: rewards[TaskRewardTypes.GamePoint] ?? 0,
             }}
@@ -353,11 +389,14 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
             }
 
             <Divider >Rewards</Divider>
+            <Form.Item label="DashFun Coin" name="dashfun_coin" rules={[{ required: true }]}>
+                <Input type={"number"} />
+            </Form.Item>
             <Form.Item label="DashFun XP" name="dashfun_xp" rules={[{ required: true }]}>
                 <Input type={"number"} />
             </Form.Item>
             {(
-                (gameId != "-1") && <Form.Item label="Game Point" name="game_point" rules={[{ required: true }]}>
+                (gameId != "-1") && <Form.Item label="Game Coin" name="game_point" rules={[{ required: true }]}>
                     <Input type={"number"} />
                 </Form.Item>
             )}
