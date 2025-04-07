@@ -44,17 +44,26 @@ const Constants = {
     LevelUp: 3,
     JoinTGChannel: 4,
     FollowX: 5,
-    SpendTGStars: 6,
+    SpendDFDiamond: 6,
     BindWallet: 7,
     PlaySpecificGame: 8,
     InviteFriends: 9,
     EnterDashFun: 10,
+    DailyLogin: 11,
+    Recharge: 12,
+    SpendTGStar: 13,
+    LeaderboardRank: 14,
+  },
+
+  TaskPriority: {
+    Low: 999999999
   },
 
   TaskRewardTypes: {
     DashFunCoin: 1, //奖励dash coin
     DashFunXP: 2, //奖励dashfun xp
     GamePoint: 3, //奖励游戏对应的积分
+    Diamond: 4,  //奖励DashFun Diamond
   },
 
   DashFunGameCenter: {
@@ -64,7 +73,6 @@ const Constants = {
     iconUrl: "https://res.dashfun.games/icons/dashfun-icon-256.png",
     logoUrl: "https://res.dashfun.games/icons/dashfun-logo-transparent.png",
     status: 2,
-
   }
 };
 

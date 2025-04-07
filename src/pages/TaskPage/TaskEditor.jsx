@@ -4,7 +4,7 @@ import Constants from "../../modules/constants";
 import API, { requestWithAuthHeader } from "../../modules/api";
 import useFeedback from "../../components/Feedback/Feedback";
 
-const { TaskTypes, TaskConditions, TaskCategory, TaskRewardTypes } = Constants;
+const { TaskTypes, TaskConditions, TaskCategory, TaskRewardTypes, TaskPriority } = Constants;
 const tailLayout = {
     wrapperCol: { offset: 8, span: 16 },
 };
@@ -105,14 +105,14 @@ const conditionSetting = {
             show: false, value: "",
         },
     },
-    [TaskConditions.SpendTGStars]: {
+    [TaskConditions.SpendDFDiamond]: {
         tip: "",
         count: {
-            show: true, value: 1, label: "Spend Stars",
+            show: true, value: 1, label: "Spend Diamonds",
             validator: (rule, value) => {
                 const v = Number(value);
                 if (!Number.isInteger(v) || v < 1) {
-                    return Promise.reject("'Spend Stars' must be an integer greater than 1");
+                    return Promise.reject("'Spend Diamonds' must be an integer greater than 1");
                 }
                 return Promise.resolve();
             },
@@ -187,6 +187,88 @@ const conditionSetting = {
         },
     },
 
+    [TaskConditions.DailyLogin]: {
+        tip: "",
+        count: {
+            show: true, value: 1, label: "Login Days",
+            validator: (rule, value) => {
+                const v = Number(value);
+                if (!Number.isInteger(v) || v < 1) {
+                    return Promise.reject("'Login Days' must be an integer greater than 1");
+                }
+                return Promise.resolve();
+            },
+        },
+        link: {
+            show: false, value: "",
+        },
+        condition: {
+            show: false, value: "",
+        },
+    },
+
+
+    [TaskConditions.Recharge]: {
+        tip: "",
+        count: {
+            show: true, value: 1, label: "Recharge Amount",
+            validator: (rule, value) => {
+                const v = Number(value);
+                if (!Number.isInteger(v) || v < 1) {
+                    return Promise.reject("'Recharge Amount' must be an integer greater than 1");
+                }
+                return Promise.resolve();
+            },
+        },
+        link: {
+            show: false, value: "",
+        },
+        condition: {
+            show: false, value: "",
+        },
+    },
+
+    [TaskConditions.SpendTGStar]: {
+        tip: "",
+        count: {
+            show: true, value: 1, label: "Spend Stars",
+            validator: (rule, value) => {
+                const v = Number(value);
+                if (!Number.isInteger(v) || v < 1) {
+                    return Promise.reject("'Recharge Amount' must be an integer greater than 1");
+                }
+                return Promise.resolve();
+            },
+        },
+        link: {
+            show: false, value: "",
+        },
+        condition: {
+            show: false, value: "",
+        },
+    },
+
+
+    [TaskConditions.LeaderboardRank]: {
+        tip: "",
+        count: {
+            show: true, value: 1, label: "Target Rank",
+            validator: (rule, value) => {
+                const v = Number(value);
+                if (!Number.isInteger(v) || v < 1) {
+                    return Promise.reject("'Target Rank' must be an integer greater than 1");
+                }
+                return Promise.resolve();
+            },
+        },
+        link: {
+            show: false, value: "",
+        },
+        condition: {
+            show: false, value: "",
+        },
+    },
+
 }
 
 const TaskEditor = ({ gameId, task, onUpdated }) => {
@@ -219,6 +301,12 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
         }
         console.log("saving", t)
 
+        if (t.priority == null || t.priority == "") {
+            t.priority = 0;
+        }
+
+        t.priority = Number(t.priority);
+
         if (values.dashfun_coin > 0) {
             t.reward.push({ reward_type: TaskRewardTypes.DashFunCoin, amount: Number(values.dashfun_coin) });
         }
@@ -227,6 +315,9 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
         }
         if (values.game_point > 0) {
             t.reward.push({ reward_type: TaskRewardTypes.GamePoint, amount: Number(values.game_point) });
+        }
+        if (values.dashfun_Diamond > 0) {
+            t.reward.push({ reward_type: TaskRewardTypes.Diamond, amount: Number(values.dashfun_Diamond) });
         }
         try {
             const res = await requestWithAuthHeader.post(task == null ? API.taskCreate : API.taskUpdate, t);
@@ -284,6 +375,7 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
             autoComplete="off"
             initialValues={{
                 ...task,
+                priority: task?.priority == TaskPriority.Low ? 0 : (task?.priority || 0),
                 conditionType: task?.require.type,
                 conditionStr: task?.require.condition,
                 conditionCount: task?.require.count,
@@ -291,6 +383,7 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
                 dashfun_coin: rewards[TaskRewardTypes.DashFunCoin] ?? 0,
                 dashfun_xp: rewards[TaskRewardTypes.DashFunXP] ?? 0,
                 game_point: rewards[TaskRewardTypes.GamePoint] ?? 0,
+                dashfun_Diamond: rewards[TaskRewardTypes.Diamond] ?? 0,
             }}
             onFinish={onFinish}
             onReset={onReset}
@@ -303,6 +396,14 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
             </Form.Item>)}
             <Form.Item label="Name" name="name" rules={[{ required: true }]} >
                 <Input />
+            </Form.Item>
+            <Form.Item label="Priority" name="priority" rules={[{ required: true }]} >
+                <Input type="number" />
+            </Form.Item>
+            <Form.Item label=" Show In Game" name="show_in_game" valuePropName="checked"
+                extra="If checked, this task will be shown in all game task list"
+            >
+                <Checkbox></Checkbox>
             </Form.Item>
             <Form.Item label="Category" name="category" rules={[{ required: true }]}>
                 <Select
@@ -389,6 +490,9 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
             }
 
             <Divider >Rewards</Divider>
+            <Form.Item label="DashFun Diamond" name="dashfun_Diamond" rules={[{ required: true }]}>
+                <Input type={"number"} />
+            </Form.Item>
             <Form.Item label="DashFun Coin" name="dashfun_coin" rules={[{ required: true }]}>
                 <Input type={"number"} />
             </Form.Item>
