@@ -319,6 +319,10 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
         if (values.dashfun_Diamond > 0) {
             t.reward.push({ reward_type: TaskRewardTypes.Diamond, amount: Number(values.dashfun_Diamond) });
         }
+        if (values.dashfun_ticket > 0) {
+            t.reward.push({ reward_type: TaskRewardTypes.Ticket, amount: Number(values.dashfun_ticket) });
+        }
+
         try {
             const res = await requestWithAuthHeader.post(task == null ? API.taskCreate : API.taskUpdate, t);
             const { code, data, msg } = res.data;
@@ -384,6 +388,7 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
                 dashfun_xp: rewards[TaskRewardTypes.DashFunXP] ?? 0,
                 game_point: rewards[TaskRewardTypes.GamePoint] ?? 0,
                 dashfun_Diamond: rewards[TaskRewardTypes.Diamond] ?? 0,
+                dashfun_ticket: rewards[TaskRewardTypes.Ticket] ?? 0,
             }}
             onFinish={onFinish}
             onReset={onReset}
@@ -497,6 +502,9 @@ const TaskEditor = ({ gameId, task, onUpdated }) => {
                 <Input type={"number"} />
             </Form.Item>
             <Form.Item label="DashFun XP" name="dashfun_xp" rules={[{ required: true }]}>
+                <Input type={"number"} />
+            </Form.Item>
+            <Form.Item label="DashFun Ticket" name="dashfun_ticket" rules={[{ required: true }]}>
                 <Input type={"number"} />
             </Form.Item>
             {(

@@ -64,6 +64,7 @@ const Constants = {
     DashFunXP: 2, //奖励dashfun xp
     GamePoint: 3, //奖励游戏对应的积分
     Diamond: 4,  //奖励DashFun Diamond
+    Ticket: 5, //奖励DashFun Ticket
   },
 
   DashFunGameCenter: {
