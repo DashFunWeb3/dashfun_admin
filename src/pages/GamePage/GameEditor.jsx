@@ -82,16 +82,18 @@ const GameEditor = ({ game, onUpdated }) => {
     const onFinish = async (values) => {
         setSaving(true);
         const updatedData = { ...values, openTime: -1 };
-        const flags = [];
+        // const flags = [];
 
-        for (let index = 0; index < updatedData.flags.length; index++) {
-            const flag = updatedData.flags[index];
-            const v = FlagMap[flag];
-            if (v) {
-                flags.push(v);
-            }
-        }
-        updatedData.flags = flags;
+        // for (let index = 0; index < updatedData.flags.length; index++) {
+        //     const flag = updatedData.flags[index];
+        //     const v = FlagMap[flag];
+        //     if (v) {
+        //         flags.push(v);
+        //     }
+        // }
+        updatedData.flags = [Number(values.new), Number(values.popular), Number(values.suggest), Number(values.banner)];
+
+        console.log("updatedData", updatedData);
 
         try {
             const res = await requestWithAuthHeader.post(API.gameUpdate, updatedData);
@@ -281,6 +283,30 @@ const GameEditor = ({ game, onUpdated }) => {
                             />
                         </Form.Item>
                         <Form.Item
+                            label="New"
+                            name="new"
+                            extra="Show game at the top of New Game List, Order by value, descending">
+                            <Input type="number" />
+                        </Form.Item>
+                        <Form.Item
+                            label="Popular"
+                            name="popular"
+                            extra="Show game at the top of Popular Game List, Order by value, descending">
+                            <Input type="number" />
+                        </Form.Item>
+                        <Form.Item
+                            label="Suggest"
+                            name="suggest"
+                            extra="Show game at the top of Suggest Game List, Order by value, descending">
+                            <Input type="number" />
+                        </Form.Item>
+                        <Form.Item
+                            label="Promote"
+                            name="banner"
+                            extra="Show game at the top of GameCenter Main Page, Order by value, descending">
+                            <Input type="number" />
+                        </Form.Item>
+                        {/* <Form.Item
                             label="Flags"
                             name="flags"
                             extra={<div className="flex flex-col">
@@ -315,7 +341,7 @@ const GameEditor = ({ game, onUpdated }) => {
                                 { label: "Promote", value: "promote" },
                             ]
                             } />
-                        </Form.Item>
+                        </Form.Item> */}
 
                         <Form.Item
                             label="Api Secret"
